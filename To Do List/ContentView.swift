@@ -16,8 +16,14 @@ struct ContentView: View {
         NavigationView {
             List {
                 ForEach(toDoItems) { item in
-                    Text(item.description)
-                    //Note: This is how you can display an array
+                    HStack {
+                        VStack(alignment: .leading, content: {
+                            Text(item.priority).font(.headline)
+                            Text(item.description)
+                        })
+                        Spacer()
+                        Text(item.dueDate, style: .date)
+                    }
                 }
                 .onMove(perform: { indices, newOffset in
                     toDoItems.move(fromOffsets: indices, toOffset: newOffset)
